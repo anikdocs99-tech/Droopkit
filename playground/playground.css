@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --dk-background: 0 0% 100%;
+    --dk-foreground: 222 47% 11%;
+    --dk-card: 0 0% 100%;
+    --dk-card-foreground: 222 47% 11%;
+    --dk-popover: 0 0% 100%;
+    --dk-popover-foreground: 222 47% 11%;
+    --dk-primary: 222 47% 11%;
+    --dk-primary-foreground: 210 40% 98%;
+    --dk-secondary: 210 40% 96%;
+    --dk-secondary-foreground: 222 47% 11%;
+    --dk-muted: 210 40% 96%;
+    --dk-muted-foreground: 215 16% 42%;
+    --dk-accent: 210 40% 96%;
+    --dk-accent-foreground: 222 47% 11%;
+    --dk-destructive: 0 72% 46%;
+    --dk-destructive-foreground: 0 0% 100%;
+    --dk-success: 152 69% 27%;
+    --dk-success-foreground: 0 0% 100%;
+    --dk-info: 221 83% 48%;
+    --dk-info-foreground: 0 0% 100%;
+    --dk-border: 214 32% 91%;
+    --dk-input: 214 32% 88%;
+    --dk-ring: 221 83% 53%;
+    --dk-radius: 0.75rem;
+    --brand: 221 83% 53%;
+    --brand-soft: 214 100% 97.5%;
+    --brand-foreground: 0 0% 100%;
+    --page: 220 33% 98.5%;
+  }
+
+  .dark {
+    --dk-background: 222 47% 6%;
+    --dk-foreground: 210 40% 98%;
+    --dk-card: 222 44% 9%;
+    --dk-card-foreground: 210 40% 98%;
+    --dk-popover: 222 44% 9%;
+    --dk-popover-foreground: 210 40% 98%;
+    --dk-primary: 210 40% 98%;
+    --dk-primary-foreground: 222 47% 11%;
+    --dk-secondary: 217 33% 16%;
+    --dk-secondary-foreground: 210 40% 98%;
+    --dk-muted: 217 33% 16%;
+    --dk-muted-foreground: 215 20% 65%;
+    --dk-accent: 217 33% 16%;
+    --dk-accent-foreground: 210 40% 98%;
+    --dk-destructive: 0 72% 60%;
+    --dk-destructive-foreground: 0 0% 100%;
+    --dk-success: 152 55% 50%;
+    --dk-success-foreground: 152 60% 8%;
+    --dk-info: 217 91% 70%;
+    --dk-info-foreground: 222 47% 11%;
+    --dk-border: 217 33% 19%;
+    --dk-input: 217 33% 24%;
+    --dk-ring: 217 91% 70%;
+    --dk-radius: 0.75rem;
+    --brand: 217 91% 67%;
+    --brand-soft: 220 55% 14%;
+    --brand-foreground: 222 47% 11%;
+    --page: 222 47% 5%;
+  }
+
+  *,
+  ::before,
+  ::after {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-color: hsl(var(--page));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: hsl(var(--brand) / 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .hero-grid {
+    background-image: radial-gradient(
+      hsl(var(--dk-border) / 0.9) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 75% 75% at 20% 25%, black 20%, transparent 78%);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,81 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+playground-dist/
+build/
+out/
+*.tsbuildinfo
+
+# Package artifacts (create them with `npm pack` when needed)
+*.tgz
+*.tar.gz
+
+# Test output and coverage
+coverage/
+.nyc_output/
+.vitest/
+test-results/
+playwright-report/
+
+# Local caches and temporary files
+.npm-cache/
+.npm/
+.cache/
+.vite/
+.turbo/
+.tmp/
+.temp/
+.eslintcache
+.stylelintcache
+tmp/
+temp/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+.npmrc
+*.pem
+*.key
+
+# Editors and IDEs
+.vscode/
+.idea/
+.history/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Deployment platforms
+.vercel/
+.netlify/
+.output/
+
+# The smoke-test consumer installs its dependencies and tarball locally.
+# Its lockfile points at a generated tarball, so it is intentionally ignored.
+examples/consumer-smoke/package-lock.json
