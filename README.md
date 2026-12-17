@@ -6,10 +6,13 @@ Dropkit gives you the whole workflow: drop or browse for files, validate them, s
 
 > **Package name:** this project is published as **`dropkit-react`**. The npm name `dropkit` already belongs to another package.
 
+For the complete step-by-step setup — dependency checklist, fresh Vite app example, local tarball install, development commands, npm publishing, GitHub upload, and troubleshooting — see [INSTALL.md](./INSTALL.md).
+
 ## Contents
 
 - [Features](#features)
 - [Installation](#installation)
+- [Detailed installation guide](./INSTALL.md)
 - [CSS setup](#css-setup)
 - [Basic usage](#basic-usage)
 - [Multiple-file upload](#multiple-file-upload)
@@ -44,13 +47,53 @@ Dropkit gives you the whole workflow: drop or browse for files, validate them, s
 
 ## Installation
 
+### What you need
+
+| Need | Install | Notes |
+| --- | --- | --- |
+| Node.js | [nodejs.org](https://nodejs.org/) | `>=18` is declared for the package. Running this repository's Vite tooling needs `^20.19.0` or `>=22.12.0`. |
+| React and React DOM | `npm install react react-dom` | Peer dependencies, `>=18.2.0`. React 19 is tested in this repository. |
+| Dropkit | `npm install dropkit-react` | Includes the prebuilt components, upload engine, Zustand store, hooks, styles, and TypeScript declarations. |
+
+You do **not** need to install Tailwind CSS, shadcn/ui, Radix, Zustand, Lucide, or `@types/dropkit-react` separately in an app that uses the published package.
+
+### Install the package
+
 ```bash
 npm install dropkit-react
 ```
 
+```bash
+pnpm add dropkit-react
+yarn add dropkit-react
+bun add dropkit-react
+```
+
+Then import the stylesheet once and use a component:
+
+```tsx
+import "dropkit-react/styles.css";
+import { FileUploader, createXhrUpload } from "dropkit-react";
+
+const upload = createXhrUpload<{ url: string }>({ url: "/api/uploads" });
+
+export function UploadPage() {
+  return <FileUploader multiple maxFiles={5} onUpload={upload} />;
+}
+```
+
 Dropkit requires React and React DOM **18.2 or newer**. They are peer dependencies and are not bundled. Runtime dependencies used by the prebuilt UI — Radix primitives, Zustand, Lucide icons, `clsx`, `tailwind-merge`, and `class-variance-authority` — are installed automatically.
 
-The package ships ESM (`.js`), CommonJS (`.cjs`), TypeScript declarations, and a compiled stylesheet.
+The package ships ESM (`dist/index.js`), CommonJS (`dist/index.cjs`), bundled ESM/CommonJS TypeScript declarations, and a compiled stylesheet (`dist/dropkit.css`) with light and `.dark` theme tokens. No upload library is used internally, and no backend is included — connect your own API through `onUpload`.
+
+Installing from a generated local tarball works too:
+
+```bash
+npm pack
+npm install ./dropkit-react-0.1.0.tgz
+```
+
+For a fresh Vite app walkthrough, the full dependency list, backend contract, npm publish checklist, and troubleshooting table, read [INSTALL.md](./INSTALL.md).
 
 ## CSS setup
 
@@ -726,7 +769,7 @@ Vite prints the local URL (normally `http://localhost:5173`).
 ## Package development
 
 ```bash
-npm install
+npm ci
 
 npm run dev              # Start the playground with Vite
 npm run typecheck        # Strict TypeScript check for library, playground, and tests
@@ -741,7 +784,7 @@ npm pack --dry-run       # Inspect exactly what would be published
 
 The test suite covers validation, accept aliases, size/count/duplicate/empty rules, engine concurrency, progress, failure, retry, cancellation, disposal, the XHR adapter (with a fake XHR), Zustand state, picker/drag-drop behavior, both hooks, every prebuilt component, dialogs, provider sharing/navigation lifetime, error announcements, and the simulated playground handler.
 
-`npm pack --dry-run` runs the `prepack` script, so the package is rebuilt before its contents are listed. Only `dist/`, `README.md`, and `LICENSE` are included in the npm tarball. No publish automation is configured; release is a manual, deliberate step:
+`npm pack --dry-run` runs the `prepack` script, so the package is rebuilt before its contents are listed. Only `dist/`, `README.md`, `INSTALL.md`, and `LICENSE` are included in the npm tarball (npm also always includes `package.json`). No publish automation is configured; release is a manual, deliberate step:
 
 ```bash
 npm publish --access public   # not run by this project's setup

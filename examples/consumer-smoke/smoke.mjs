@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -17,6 +18,14 @@ assert.equal(existsSync(cssPath), true, "Compiled stylesheet should exist");
 const css = readFileSync(cssPath, "utf8");
 assert.match(css, /\.dark\s*\{/);
 assert.match(css, /--dk-background:\s*222 47% 6%/);
+
+// The package should ship the detailed installation guide alongside the README.
+const packageJsonPath = fileURLToPath(import.meta.resolve("dropkit-react/package.json"));
+assert.equal(
+  existsSync(join(dirname(packageJsonPath), "INSTALL.md")),
+  true,
+  "INSTALL.md should be part of the published package"
+);
 
 // The same package must also be consumable through its CommonJS entry.
 const require = createRequire(import.meta.url);
