@@ -1,7 +1,12 @@
 {
   "name": "dropkit-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A modern, accessible React file-upload library with drag and drop, validation, a real upload engine, retry, cancellation, and Zustand-powered queues.",
+  "homepage": "https://droopkit.anikdocs99.workers.dev/",
+  "repository": {
+  "type": "git",
+  "url": "https://github.com/anikdocs99-tech/Droopkit.git"
+},
   "type": "module",
   "license": "MIT",
   "author": "Dropkit contributors",

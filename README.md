@@ -765,6 +765,9 @@ npm run dev
 ```
 
 Vite prints the local URL (normally `http://localhost:5173`).
+- Website: https://droopkit.anikdocs99.workers.dev/
+- GitHub: https://github.com/anikdocs99-tech/Droopkit
+- npm: https://www.npmjs.com/package/dropkit-react
 
 ## Package development
 
